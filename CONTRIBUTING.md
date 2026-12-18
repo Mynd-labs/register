@@ -40,8 +40,9 @@ community.
 
 ### 1.3 Be patient
 
-- Reviews take 24–48 hours for initial response, 3–7 days for a decision.
-- Do not ping maintainers before 48 hours have passed.
+- We review applications by hand and aim to look at yours within about
+  72 hours. We can't promise a date, and a final decision can take longer.
+- Do not ping maintainers before 72 hours have passed.
 - Do not open multiple PRs for the same subdomain.
 
 ### 1.4 Be a participant
@@ -244,6 +245,7 @@ After approval, you can configure your subdomain via PR:
 ### 6.3 Uptime
 
 - Your subdomain must resolve to active content within 90 days.
+- We may check subdomains from time to time. We don't promise any schedule.
 - Subdomains that return errors or timeouts for 30+ consecutive days may
   be flagged for revocation.
 - If you need temporary downtime (maintenance, migration), notify

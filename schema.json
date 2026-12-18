@@ -39,8 +39,8 @@
     },
     "email": {
       "type": "string",
-      "format": "email",
-      "description": "A valid email address where we can reach you."
+      "pattern": "^[^\\s@•]•••@[^\\s@•]•••\\.[A-Za-z]{2,}$",
+      "description": "Your email address, masked: this registry is public, so the file never holds the full address. Keep the first character of the name and of the domain, then three dots, then the ending, for example j•••@e•••.com for jane@example.com. The web form keeps your full address privately."
     },
     "github": {
       "type": "string",

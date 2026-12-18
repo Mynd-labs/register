@@ -15,8 +15,8 @@ We issue two kinds of subdomains:
 
 Project applications (`mynd.web.id`) should include a few details about
 what the project is, plus its URL if it's deployed (or the idea, if not
-yet). Active subdomains are verified daily by our infrastructure to
-detect forgeries and misleading content.
+yet). We may check subdomains from time to time to catch forgeries and
+misleading content.
 
 ---
 
@@ -48,9 +48,17 @@ detect forgeries and misleading content.
 ```
 
 The web form at [mynd.my.id/claim](https://mynd.my.id/claim) handles steps
-3–4 automatically: it validates your input, posts a notification to our
-Discord, creates a branch with your application file, and opens a PR in
-this repository. You receive the PR link immediately.
+3–4 automatically: it validates your input, saves your full application
+privately, posts a summary (without your email) to our Discord, creates a
+branch with your application file, and opens a PR in this repository. You
+receive the PR link immediately.
+
+**Your email address is never published here.** This repository is public,
+so the file and the PR only show a masked copy of your email (for example
+`j•••@e•••.com`). The full address, and for applicants under 18 a parent or
+guardian's name and email, are kept in a private database that only the Mynd
+Labs owners can open. If that private copy can't be saved, nothing is
+published.
 
 You can also submit a PR manually if you prefer — see
 [Manual application](#manual-application) below.
@@ -75,7 +83,7 @@ Your application is stored as a JSON file at
 |---|---|---|
 | `subdomain` | ✅ | The subdomain you want (e.g., `myproject`). Must be 1–63 chars, lowercase alphanumeric + hyphens (RFC 1035). |
 | `name` | ✅ | Your full name (first and last). |
-| `email` | ✅ | A valid email where we can reach you. |
+| `email` | ✅ | Your email, **masked** (for example `j•••@e•••.com`): the first character of the name and of the domain, three dots, then the ending. The registry is public, so the file never holds the full address. The web form keeps it privately. |
 | `github` | ✅ | Your GitHub username (without `@`). Must match the PR author. |
 | `discord` | ✅ | Your Discord username (with discriminator, e.g., `username` or `username#1234`). Must match a member of our server. |
 | `project` | ✅ | The name of your project. |
@@ -112,10 +120,10 @@ Your application is stored as a JSON file at
 
 | Step | Action | Timeline |
 |---|---|---|
-| 1 | **Automated checks** — bot validates your JSON against the schema | Instant |
-| 2 | **Initial review** — a maintainer checks for completeness and rule compliance | 24–48 hours |
+| 1 | **Checks at submission** — the web form validates your input against the schema before the PR is opened | Instant |
+| 2 | **First look** — a maintainer checks for completeness and rule compliance | We aim for about 72 hours, but can't promise a date |
 | 3 | **Discussion** — maintainers may ask questions or request changes | Varies |
-| 4 | **Decision** — PR is merged (approved) or closed (denied) | 3–7 days |
+| 4 | **Decision** — PR is merged (approved) or closed (denied) | Can take longer than the first look |
 
 You will be notified via GitHub when your PR status changes. If we need
 more information, we may also contact you via Discord.
@@ -124,7 +132,7 @@ more information, we may also contact you via Discord.
 
 Once your PR is merged:
 
-1. Your subdomain DNS record is provisioned within 24 hours.
+1. We set up your subdomain's DNS record, which can take a little while.
 2. You will receive a confirmation message on Discord.
 3. You can configure your subdomain to point to:
    - A static host (A/AAAA records)
@@ -186,6 +194,10 @@ An approved subdomain may be revoked if:
    cp template.json applications/your-github-username.json
    ```
 5. **Edit** `applications/your-github-username.json` and fill in all fields.
+   Put a **masked** email in the file (for example `j•••@e•••.com`): this
+   repository is public. A maintainer will ask you privately (on Discord or
+   by email to hello@myndlabs.tech) for your full address, and for a parent
+   or guardian's details if you are under 18, before approving.
 6. **Commit**:
    ```bash
    git add applications/your-github-username.json
